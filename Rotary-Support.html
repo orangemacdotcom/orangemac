@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="rotary-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <meta name="theme-color" content="#FF7500">
+    <title>Rotary - Support & Help</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f9f9f9;
+        }
+
+        header {
+            background: linear-gradient(160deg, #FF6000 0%, #FFA000 100%);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .header-icon { flex-shrink: 0; }
+
+        .header-icon img {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .header-content h1 {
+            font-size: 2.2em;
+            margin: 0;
+            margin-bottom: 5px;
+            line-height: 1.1;
+        }
+
+        .header-content p {
+            margin: 0;
+            font-size: 1em;
+            opacity: 0.95;
+            line-height: 1.3;
+        }
+
+        .header-content p.subtitle {
+            font-size: 0.85em;
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs button {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs button.active {
+            background: #FF6A00;
+            color: white;
+            border-color: #FF6A00;
+        }
+
+        .nav-tabs button:hover { border-color: #FF6A00; }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .section h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #FF6A00;
+            border-bottom: 2px solid #FF6A00;
+            padding-bottom: 10px;
+        }
+
+        .faq-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .faq-item h3 {
+            color: #FF6A00;
+            margin-bottom: 10px;
+        }
+
+        .faq-item p { color: #666; margin-bottom: 10px; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #FF6A00;
+        }
+
+        .feature-card h3 { color: #FF6A00; margin-bottom: 10px; }
+        .feature-card p { color: #666; font-size: 0.95em; }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        kbd {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-bottom-width: 2px;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.85em;
+        }
+
+        .tip {
+            background: #FFF3E0;
+            border-left: 4px solid #FF6A00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .tip strong { color: #FF6A00; }
+
+        .icon {
+            display: inline-block;
+            margin-right: 8px;
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            header { flex-direction: column; gap: 20px; padding: 25px 15px; }
+            .header-icon img { width: 64px; height: 64px; }
+            .header-content h1 { font-size: 1.8em; }
+            .nav-tabs { flex-direction: column; }
+            .nav-tabs button { width: 100%; }
+            .feature-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-icon">
+            <img src="rotary-touch-icon.png" alt="Rotary App Icon">
+        </div>
+        <div class="header-content">
+            <h1>Rotary Support</h1>
+            <p>Your guide to Rotary — Type, Click, Call</p>
+            <p class="subtitle">Powered by OrangeMac</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="active" onclick="showSection('getting-started')">Getting Started</button>
+            <button onclick="showSection('features')">Features</button>
+            <button onclick="showSection('faq')">FAQ</button>
+            <button onclick="showSection('troubleshooting')">Troubleshooting</button>
+        </div>
+
+        <!-- Getting Started -->
+        <div id="getting-started" class="section active">
+            <h2>🚀 Getting Started with Rotary</h2>
+
+            <div class="faq-item">
+                <h3>Making Your First Call</h3>
+                <p>Rotary lives in your Mac's menu bar and does exactly one thing — dial a number fast:</p>
+                <ol style="margin-left: 20px; color: #666;">
+                    <li>Click the Rotary icon in your menu bar</li>
+                    <li>Type a phone number — Rotary formats it for you as you go: <code>(555) 123-4567</code></li>
+                    <li>Press <kbd>Return</kbd> or click the arrow button to call</li>
+                </ol>
+                <div class="tip">
+                    <strong>💡 Tip:</strong> Rotary hands the call off to your Mac's default calling app (typically FaceTime), then closes itself automatically.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <h3>Finding the Menu Bar Icon</h3>
+                <p>Rotary has no Dock icon and no application window — it's a lightweight menu bar–only utility. Look for its icon among your other menu bar extras near the top-right of the screen.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Quitting Rotary</h3>
+                <p>Click the Rotary icon, then choose <strong>Quit Rotary</strong> from the popover, or press <kbd>⌘</kbd><kbd>Q</kbd> while the popover is open.</p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div id="features" class="section">
+            <h2>✨ Key Features</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3><span class="icon">⌨️</span>Live Formatting</h3>
+                    <p>Just type digits — Rotary formats them into a standard U.S. phone number as you go, up to 10 digits.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="icon">📞</span>One-Click Calling</h3>
+                    <p>Press Return or click the arrow button to hand the number off to your Mac's default calling app.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="icon">🪶</span>Lightweight & Fast</h3>
+                    <p>No accounts, no setup, no Dock icon. Click the menu bar, dial, and Rotary gets out of your way.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="icon">🔒</span>Nothing Stored</h3>
+                    <p>Rotary doesn't keep a call history or contact list — it doesn't store or transmit anything you type.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div id="faq" class="section">
+            <h2>❓ Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <h3>What does Rotary actually do?</h3>
+                <p>Rotary formats a phone number as you type it, then opens a <code>tel:</code> link with that number — your Mac's default calling app (usually FaceTime) takes it from there and places the call.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Which app does Rotary use to make the call?</h3>
+                <p>Whichever app is registered on your Mac as the default handler for phone numbers — for most people that's FaceTime. Rotary doesn't place calls itself.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Does Rotary save my call history or the numbers I type?</h3>
+                <p>No. Rotary doesn't keep a history, doesn't sync anywhere, and doesn't send anything over the network. Once you close the popover, the number is gone.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Can I dial international numbers?</h3>
+                <p>Rotary's formatter is currently built around 10-digit U.S. phone numbers. International numbers and country codes aren't specially formatted yet.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Why is the call (arrow) button greyed out?</h3>
+                <p>The call button enables once you've typed at least 7 digits — enough for a valid local number.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How do I see what version of Rotary I have?</h3>
+                <p>Click the Rotary menu bar icon, then choose <strong>About Rotary</strong> to see the current version number.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>How do I report a bug or request a feature?</h3>
+                <p>We'd love to hear from you! Email us at <a href="mailto:support@orangemac.com">support@orangemac.com</a> with your macOS version and a description of the issue or idea.</p>
+            </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <div id="troubleshooting" class="section">
+            <h2>🔧 Troubleshooting</h2>
+
+            <div class="faq-item">
+                <h3>I can't find the Rotary icon in my menu bar</h3>
+                <p><strong>Solution:</strong></p>
+                <ul style="margin-left: 20px; color: #666;">
+                    <li>If your menu bar is crowded, macOS may tuck extra icons away — check for a chevron or overflow area near the clock</li>
+                    <li>Hold <kbd>⌘</kbd> and drag menu bar icons to rearrange them and free up space</li>
+                    <li>Confirm Rotary is actually running by checking Activity Monitor</li>
+                </ul>
+            </div>
+
+            <div class="faq-item">
+                <h3>Nothing happens when I press Return or click the arrow</h3>
+                <p><strong>Solution:</strong> Make sure you have a default app installed and signed in to handle phone calls, such as FaceTime with your Apple ID. Without one, macOS has nowhere to send the call.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>The formatted number looks wrong</h3>
+                <p><strong>Solution:</strong> Rotary formats plain 10-digit U.S. numbers only. Extra digits are ignored beyond the 10th, and non-numeric characters (letters, symbols, "+") are filtered out automatically.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>Still having issues?</h3>
+                <p>If you're experiencing a problem not listed here:</p>
+                <ol style="margin-left: 20px; color: #666;">
+                    <li>Quit and reopen Rotary</li>
+                    <li>Make sure you're running the latest version from the App Store</li>
+                    <li>Contact support with your macOS version and a description of the issue</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 OrangeMac LLC. All rights reserved.</p>
+        <p>🌴 Made in South Carolina</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
