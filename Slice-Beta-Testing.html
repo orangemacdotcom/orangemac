@@ -351,14 +351,14 @@
         <div class="header-content">
             <h1>Beta Testing</h1>
             <p>Help us test Slice and shape the future</p>
-            <p class="subtitle">Version 1.01.3 Beta</p>
+            <p class="subtitle">Version 1.1.6 Beta</p>
         </div>
     </header>
 
     <div class="container">
         <div class="intro-section">
             <h2>Welcome, Beta Tester! 🎉</h2>
-            <p>Thank you for helping us test Slice News Reader. Your feedback directly shapes what ships. Below is everything that's in the current build — please try each area and let us know what you find.</p>
+            <p>Thank you for helping us test Slice News Reader. Your feedback directly shapes what ships. Below is everything that&rsquo;s in the current build &mdash; please try each area and let us know what you find. <strong>1.1.6 is a maintenance build with no new features:</strong> it rewrites how Slice saves your data and how lists redraw during playback. The last card, <em>New in 1.1.6</em>, covers the areas most worth a careful look.</p>
 
             <div style="background: #E5F2FF; border-left: 5px solid #FF6A00; padding: 15px; margin: 20px 0; border-radius: 6px;">
                 <p style="margin: 0 0 10px 0;"><strong>📲 Join the Beta Program:</strong></p>
@@ -436,7 +436,7 @@
                         <li>
                             <input type="checkbox" id="t10" class="checkbox">
                             <label for="t10">All Articles and Unread Articles smart lists appear at the top of the Feeds tab; toggle either off in Settings → Feed Management</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                     </ul>
                 </div>
@@ -468,7 +468,7 @@
                         <li>
                             <input type="checkbox" id="t15" class="checkbox">
                             <label for="t15">Continuous Playback — enable in Settings; next unplayed episode starts automatically when the current one finishes</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                     </ul>
                 </div>
@@ -502,7 +502,7 @@
                         <li>
                             <input type="checkbox" id="t19" class="checkbox">
                             <label for="t19">Offline Reading — set to On, Per Feed, or Off; cached content loads without an internet connection</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                         <li>
                             <input type="checkbox" id="t20" class="checkbox">
@@ -512,7 +512,7 @@
                         <li>
                             <input type="checkbox" id="t21" class="checkbox">
                             <label for="t21">iCloud Sync — enable and verify feeds and settings appear on a second device after a short wait</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                     </ul>
                 </div>
@@ -536,12 +536,12 @@
                         <li>
                             <input type="checkbox" id="t23" class="checkbox">
                             <label for="t23">New articles appear without manually opening the app (background refresh every ~30 min)</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                         <li>
                             <input type="checkbox" id="t24" class="checkbox">
                             <label for="t24">Notification arrives when a feed has new content; tapping it opens the correct feed</label>
-                            <span class="status-badge status-new">New</span>
+                            <span class="status-badge status-new">Feature</span>
                         </li>
                     </ul>
                 </div>
@@ -558,6 +558,49 @@
                     </ul>
                 </div>
 
+
+                <!-- New in 1.1.6 -->
+                <div class="test-card">
+                    <h3><span class="icon">🧪</span>New in 1.1.6</h3>
+                    <ul class="test-items">
+                        <li>
+                            <input type="checkbox" id="t26" class="checkbox">
+                            <label for="t26">Update from an earlier build rather than a fresh install &mdash; every feed, saved article, and read/unread mark survives the first launch</label>
+                            <span class="status-badge status-critical">Critical</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t27" class="checkbox">
+                            <label for="t27">Force-quit during an episode, then reopen &mdash; playback resumes within a second of where you stopped</label>
+                            <span class="status-badge status-critical">Critical</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t28" class="checkbox">
+                            <label for="t28">Play an episode and scroll a long feed at the same time &mdash; scrolling stays smooth, and the playing episode&rsquo;s progress bar still ticks</label>
+                            <span class="status-badge status-new">New</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t29" class="checkbox">
+                            <label for="t29">Turn on Mark Read on Scroll, then flick quickly through a long list &mdash; rows mark themselves read and the app stays responsive</label>
+                            <span class="status-badge status-new">New</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t30" class="checkbox">
+                            <label for="t30">Open Discover &mdash; the directory loads and every category is populated</label>
+                            <span class="status-badge status-new">New</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t31" class="checkbox">
+                            <label for="t31">Re-try any feed address that previously refused to be added &mdash; some legitimate sites were being rejected in error</label>
+                            <span class="status-badge status-new">New</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="t32" class="checkbox">
+                            <label for="t32">Open a podcast episode&rsquo;s show notes &mdash; apostrophes, quotes, and ampersands read as normal characters, not as <code>&amp;amp;</code> style codes</label>
+                            <span class="status-badge status-new">New</span>
+                        </li>
+                    </ul>
+                </div>
+
             </div><!-- end .test-categories -->
 
             <div class="stats-section">
@@ -565,7 +608,7 @@
                 <div class="stat-row">
                     <span>Items Tested</span>
                     <div style="display: flex; align-items: center; gap: 15px;">
-                        <span id="completed-count">0</span> / <span id="total-count">25</span>
+                        <span id="completed-count">0</span> / <span id="total-count">32</span>
                         <div class="progress-bar">
                             <div class="progress-fill" id="progress" style="width: 0%"></div>
                         </div>
