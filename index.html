@@ -50,7 +50,7 @@
     /* App cards */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
       margin-bottom: 40px;
     }
@@ -166,10 +166,26 @@
 
     <div class="apps-grid">
 
+      <!-- Agent CLI -->
+      <div class="app-card">
+        <div class="app-icon-wrap">
+          <img src="agentcli-touch-icon.png" alt="Agent CLI">
+        </div>
+        <h2>Agent CLI</h2>
+        <p class="tagline">Claude Code agents in native Mac tabs.</p>
+        <div class="links-section">
+          <a href="https://github.com/orangemacdotcom/AgentCLI/releases" class="link-button">⬇️ Download</a>
+          <a href="AgentCLI-Support.html" class="link-button">📖 Help &amp; Support</a>
+          <a href="OrangeMac_Privacy_Policy.html" class="link-button">🔒 Privacy Policy</a>
+          <a href="AgentCLI-Licenses.html" class="link-button">📄 Licenses</a>
+          <a href="mailto:support@orangemac.com" class="link-button email">✉️ Contact Support</a>
+        </div>
+      </div>
+
       <!-- Slice -->
       <div class="app-card">
         <div class="app-icon-wrap">
-          <img src="apple-touch-icon.png" alt="Slice">
+          <img src="Slice-AppIcon.png" alt="Slice">
         </div>
         <h2>Slice News Reader</h2>
         <p class="tagline">No subscription. No tracking. No algorithm.</p>
