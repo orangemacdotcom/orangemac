@@ -227,6 +227,7 @@
                     <li>Unzip it and move <strong>Agent CLI</strong> to your Applications folder</li>
                     <li>Open it — the app is signed with Developer ID and notarized by Apple</li>
                 </ol>
+                <p>Or install it with Homebrew: <code>brew install --cask orangemacdotcom/tap/agent-cli</code></p>
                 <div class="tip">
                     <strong>💡 Tip:</strong> Agent CLI runs the <a href="https://docs.claude.com/en/docs/claude-code">Claude Code</a> command-line tool, which you install and sign in to separately. If <code>claude</code> works in Terminal, it works in Agent CLI.
                 </div>
@@ -260,7 +261,7 @@
             <div class="feature-grid">
                 <div class="feature-card">
                     <h3><span class="icon">🤖</span>Agent Picker</h3>
-                    <p>Every new tab lists the agents in <code>~/.claude/agents</code>, with your most-used agents first.</p>
+                    <p>Every new tab lists your agents, the project folder's agents and those from installed plugins, most-used first. Type to search.</p>
                 </div>
 
                 <div class="feature-card">
@@ -289,13 +290,23 @@
                 </div>
 
                 <div class="feature-card">
+                    <h3><span class="icon">🔔</span>Notifications</h3>
+                    <p>When Claude needs your permission or input in a tab you aren't looking at, macOS tells you. Click the notification to jump to that tab.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3><span class="icon">↩️</span>Tabs Come Back</h3>
+                    <p>Quit with sessions running and they reopen next time, each picking up its conversation where it left off.</p>
+                </div>
+
+                <div class="feature-card">
                     <h3><span class="icon">🔄</span>Automatic Updates</h3>
                     <p>Agent CLI checks for new versions and asks before installing them. Updates are signed, so only genuine releases install.</p>
                 </div>
 
                 <div class="feature-card">
                     <h3><span class="icon">🔒</span>Nothing Collected</h3>
-                    <p>No accounts, no analytics. Agent CLI doesn't see or store your conversations — Claude Code talks to Anthropic directly.</p>
+                    <p>No accounts, no analytics. Agent CLI doesn't see or store your conversations — Claude Code talks to Anthropic directly. Agent CLI is open source under the MIT License.</p>
                 </div>
             </div>
         </div>
@@ -316,7 +327,7 @@
 
             <div class="faq-item">
                 <h3>Where do the agents come from?</h3>
-                <p>From <code>~/.claude/agents</code> — the same agent files <code>claude --agent</code> reads. Add or edit an agent there and it appears in Agent CLI the next time you open a tab.</p>
+                <p>From the same places <code>claude --agent</code> looks: your own agents in <code>~/.claude/agents</code>, the project folder's <code>.claude/agents</code> (marked <em>project</em>), and agents from installed plugins (marked with the plugin's name). If the same agent is in more than one place, it's listed once: the project's copy first, then yours, then the plugin's.</p>
             </div>
 
             <div class="faq-item">
@@ -326,7 +337,7 @@
 
             <div class="faq-item">
                 <h3>How do I update Agent CLI?</h3>
-                <p>Version 1.0.3 and later check for updates automatically and ask before installing. To check now, choose <strong>Check for Updates…</strong> from the Agent CLI menu or the menu bar icon. Earlier versions need one download from the <a href="https://github.com/orangemacdotcom/AgentCLI/releases">Releases page</a>.</p>
+                <p>Agent CLI checks for updates automatically and asks before installing. To check now, choose <strong>Check for Updates…</strong> from the Agent CLI menu. Every version is also on the <a href="https://github.com/orangemacdotcom/AgentCLI/releases">Releases page</a>.</p>
             </div>
 
             <div class="faq-item">
@@ -356,7 +367,12 @@
 
             <div class="faq-item">
                 <h3>An agent is missing from the list</h3>
-                <p><strong>Solution:</strong> The agent's <code>.md</code> file must be in <code>~/.claude/agents</code> and start with YAML front matter that includes a <code>name:</code> field.</p>
+                <p><strong>Solution:</strong> The agent's <code>.md</code> file must be in <code>~/.claude/agents</code>, in the chosen folder's <code>.claude/agents</code>, or in an installed plugin, and start with YAML front matter that includes a <code>name:</code> field. Project agents appear once you choose that folder in the picker.</p>
+            </div>
+
+            <div class="faq-item">
+                <h3>I don't get notifications</h3>
+                <p><strong>Solution:</strong> Make sure <strong>Notify me when a session needs me</strong> is on in Agent CLI's Settings, and that Agent CLI is allowed in <strong>System Settings › Notifications</strong>. Notifications appear only for tabs you aren't looking at. If you've chosen a notification style in Claude Code yourself (<code>preferredNotifChannel</code>), Agent CLI leaves it as it is.</p>
             </div>
 
             <div class="faq-item">
